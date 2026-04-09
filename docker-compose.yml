@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:14
+    container_name: awesome-pizza-db
+    environment:
+      - POSTGRES_DB=pizzadb
+      - POSTGRES_USER=chef
+      - POSTGRES_PASSWORD=pizza
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chef -d pizzadb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: pizza-broker
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: chef
+      RABBITMQ_DEFAULT_PASS: pizza
